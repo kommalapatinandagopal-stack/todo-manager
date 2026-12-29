@@ -1,6 +1,11 @@
+from add_task import add_task
+from view_task import view_tasks
+from delete_task import delete_task
+from complete_task import complete_task
+
 tasks = []
 
-def menu():
+while True:
     print("\n--- TO-DO LIST MANAGER ---")
     print("1. Add Task")
     print("2. View Tasks")
@@ -8,13 +13,17 @@ def menu():
     print("4. Complete Task")
     print("5. Exit")
 
-if __name__ == "__main__":
-    while True:
-        menu()
-        choice = input("Enter your choice: ")
+    choice = input("Enter your choice: ")
 
-        if choice == "5":
-            print("Exiting application...")
-            break
-        else:
-            print("Feature not implemented yet.")
+    if choice == "1":
+        add_task(tasks)
+    elif choice == "2":
+        view_tasks(tasks)
+    elif choice == "3":
+        delete_task(tasks)
+    elif choice == "4":
+        complete_task(tasks)
+    elif choice == "5":
+        break
+    else:
+        print("Invalid choice.")
